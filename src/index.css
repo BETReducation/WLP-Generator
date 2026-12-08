@@ -257,6 +257,20 @@ select {
 .ai-form input[type='number'] {
   width: 80px;
 }
+.ai-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ai-draft textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 6px 8px;
+  resize: vertical;
+}
 .ai-prompt-output {
   width: 100%;
   font-family: monospace;

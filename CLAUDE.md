@@ -33,7 +33,8 @@ PDF text is extracted using `pdftotext` (installed via `brew install poppler`).
 
 ## AI Fill workflow
 1. User clicks **✦ AI Fill** on a subject in the app
-2. Modal lets them select textbook, type chapter, set number of lessons
+2. Modal lets them select textbook, type chapter and/or paste a Teams draft plan, set number of
+   lessons. A draft plan overrides the default topic, homework and flipped-classroom rules
 3. App generates a ready-made prompt (via `buildPrompt()`) — user copies it and pastes into Claude Code
 4. Claude reads the PDF chapter using `pdftotext`, generates lesson content, and **POSTs it** to
    `<app origin>/api/ai-import` with header `X-AI-Import-Secret` (curl command included in the

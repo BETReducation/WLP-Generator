@@ -47,23 +47,40 @@ const TEXTBOOKS: Textbook[] = [
   },
 ];
 
-function buildPrompt(subject: Subject, textbook: Textbook, chapter: string, lessons: number, start: number): string {
+function buildPrompt(subject: Subject, textbook: Textbook, chapter: string, draft: string, lessons: number, start: number): string {
+  const source = `${textbook.name} — ${chapter || 'Teams draft plan'}`;
+  const draftSection = draft
+    ? `
+**My draft plan (as posted to students on Teams):**
+<draft>
+${draft}
+</draft>
+
+The draft plan decides the content. Where it conflicts with the rules below, follow the draft:
+- Cover its topics, in its order, spread sensibly over the lessons requested. Check its section and
+  page numbers against the textbook and tell me about any mismatch.
+- Use its homework tasks and due dates as written, on the last lesson of the day that sets them.
+  Do not invent other homework or add flipped-classroom pre-reading; use "" for Homework elsewhere.
+- Reading or note-making it places in a lesson is a lesson activity, so don't assume prior study.
+- Keep the LO, Activities and Consolidation line formats below.
+`
+    : '';
   return `Generate WLP lesson content for the following:
 
 **Textbook:** ${textbook.name}
 **File:** ${textbook.path}
-**Chapter:** ${chapter}
+**Chapter:** ${chapter || 'see the draft plan below'}
 **Lessons to generate:** ${lessons} (lesson ${start} to lesson ${start + lessons - 1}) — start at lesson ${start + 1} of the week; use these exact "lesson" index values in the JSON
 **Subject ID:** ${subject.id}
 **Subject name:** ${subject.name}
-
+${draftSection}
 Read the chapter from the textbook file, then POST the content as JSON to:
 ${window.location.origin}/api/ai-import
 with header: X-AI-Import-Secret: ${AI_IMPORT_SECRET || '<set VITE_AI_IMPORT_SECRET and redeploy>'}
 
 Use this exact JSON structure as the POST body:
 {
-  "source": "${textbook.name} — ${chapter}",
+  "source": ${JSON.stringify(source)},
   "subjectId": "${subject.id}",
   "generatedAt": "${new Date().toISOString().slice(0, 10)}",
   "lessons": [
@@ -131,6 +148,7 @@ export function AiFillButton({ subject }: { subject: Subject }) {
   const [open, setOpen] = useState(false);
   const [textbookId, setTextbookId] = useState(defaultTextbook.id);
   const [chapter, setChapter] = useState('');
+  const [draft, setDraft] = useState('');
   const [lessonCount, setLessonCount] = useState(subject.periods);
   const [fromLesson, setFromLesson] = useState(1);
   const [prompt, setPrompt] = useState('');
@@ -185,6 +203,7 @@ export function AiFillButton({ subject }: { subject: Subject }) {
   function handleOpen() {
     setTextbookId(defaultTextbook.id);
     setChapter('');
+    setDraft('');
     setLessonCount(subject.periods);
     setFromLesson(1);
     setPrompt('');
@@ -202,8 +221,8 @@ export function AiFillButton({ subject }: { subject: Subject }) {
   }
 
   function handleGenerate() {
-    if (!chapter.trim()) return;
-    setPrompt(buildPrompt(subject, selectedTextbook, chapter.trim(), lessonCount, fromLesson - 1));
+    if (!chapter.trim() && !draft.trim()) return;
+    setPrompt(buildPrompt(subject, selectedTextbook, chapter.trim(), draft.trim(), lessonCount, fromLesson - 1));
   }
 
   async function handleCopy() {
@@ -333,6 +352,15 @@ export function AiFillButton({ subject }: { subject: Subject }) {
                   />
                 </label>
               </div>
+              <label className="ai-draft">
+                Draft plan from Teams (optional — use instead of, or with, the chapter)
+                <textarea
+                  rows={6}
+                  placeholder="Paste your Teams plan here"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                />
+              </label>
               <p className="ai-status-msg">
                 {subject.name} has {periods} lesson{periods !== 1 ? 's' : ''} per week. "From lesson" starts
                 partway through the current week. If the lessons run past the end of the week, the extra lessons will be split one week's worth at a time — on import you'll be offered a
@@ -342,7 +370,7 @@ export function AiFillButton({ subject }: { subject: Subject }) {
                 type="button"
                 className="btn-primary"
                 onClick={handleGenerate}
-                disabled={!chapter.trim()}
+                disabled={!chapter.trim() && !draft.trim()}
               >
                 Generate Prompt
               </button>
