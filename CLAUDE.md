@@ -141,10 +141,10 @@ Hosted on Railway (project `WLP-Generator`, under `betreducation` workspace), tw
   is mounted at `/data` (not currently mounted). Fine since imported content only needs to
   survive until the user clicks "Import AI Content" — long-term storage is Postgres, per "State
   and storage" above
-- Redeploy: `railway up` from the project root (or push to GitHub + connect a Railway auto-deploy
-  if that's set up later — currently deploys are manual via CLI)
-- GitHub repo (`gbyatt`/`BETReducation` account) is separate from Railway — pushing to GitHub does
-  **not** auto-deploy; run `railway up` to actually redeploy
+- Redeploy: push to `master` on GitHub; Railway builds and deploys automatically. A deploy wipes
+  the stored `/api/ai-import` content, so post lesson content only after it finishes
+- The folder lives in `SIS Stuff/`. If `railway status` there shows another project, relink before
+  running any Railway command (the home folder is linked to AI-Investor)
 
 ## Decisions made
 - No external API key required — AI generation uses Claude Code reading local PDF files
