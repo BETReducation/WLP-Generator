@@ -60,8 +60,7 @@ The draft plan decides the content. Where it conflicts with the rules below, fol
 - Cover its topics, in its order, spread sensibly over the lessons requested. Check its section and
   page numbers against the textbook and tell me about any mismatch.
 - Use its homework tasks and due dates as written, on the last lesson of the day that sets them.
-  Do not invent other homework or add flipped-classroom pre-reading; use "" for Homework elsewhere.
-- Reading or note-making it places in a lesson is a lesson activity, so don't assume prior study.
+  Do not invent other homework; use "" for Homework elsewhere.
 - Keep the LO, Activities and Consolidation line formats below.
 `
     : '';
@@ -92,15 +91,12 @@ Keep everything short and precise — the WLP must be scannable. Each category v
 newline-separated string; every line becomes one bullet in the app. No "I do / We do / You do"
 structure (the school no longer uses it).
 
-This is still a flipped-classroom model: homework comes BEFORE the lesson and delivers the new
-content; the lesson itself practises and deepens it. Students are expected to have done the
-homework, so lesson content should assume that knowledge.
+New content is taught in the lesson, so don't assume students have studied it beforehand.
+Homework follows the lesson and consolidates or extends it.
 
 For each lesson entry:
-- **Homework**: a specific note-making task from the chapter, with the section number and page
-  range ("make notes on 1.2.2 - Representation of sound (p29-30) covering...") plus, where
-  genuinely relevant, a specific video (name the topic/search term if you can't give a real URL).
-  Grounded in the chapter, not invented.
+- **Homework**: a specific task from the chapter set at the end of the lesson, with the section or
+  activity number and page range. Grounded in the chapter, not invented.
 - **LO**: exactly 4 lines, in this order:
   1. One clear learning objective, drawn from the chapter content
   2. "Learn: ..." — knowledge to secure, e.g. definitions, writing a paragraph, key terms

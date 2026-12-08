@@ -34,7 +34,7 @@ PDF text is extracted using `pdftotext` (installed via `brew install poppler`).
 ## AI Fill workflow
 1. User clicks **✦ AI Fill** on a subject in the app
 2. Modal lets them select textbook, type chapter and/or paste a Teams draft plan, set number of
-   lessons. A draft plan overrides the default topic, homework and flipped-classroom rules
+   lessons. A draft plan decides the topics, homework and due dates
 3. App generates a ready-made prompt (via `buildPrompt()`) — user copies it and pastes into Claude Code
 4. Claude reads the PDF chapter using `pdftotext`, generates lesson content, and **POSTs it** to
    `<app origin>/api/ai-import` with header `X-AI-Import-Secret` (curl command included in the
@@ -83,10 +83,9 @@ generates this structure per lesson — keep it if editing the template:
   Labels never change; the content of each varies with the lesson.
 - **Activities** (3 lines): three terse bullets, each enabling a success criterion. No explanations.
 - **Consolidation** (2 lines): `Review:` of the learning and how the SC were met, then `Next steps:`.
-- **Homework**: unchanged flipped-classroom model — homework comes *before* the lesson and delivers
-  new content (specific textbook note-making task with section number + page range, plus an
-  occasional video); lessons practise and deepen it. The section/page reference used to be the
-  first line of Activities and now lives in Homework.
+- **Homework**: follows the Teams draft plan when there is one; otherwise a task set at the end of
+  the lesson to consolidate it. The flipped-classroom model was dropped (Dec 2026) — don't
+  reintroduce pre-lesson homework.
 
 ## Backup / restore
 Data now lives in Postgres (see "State and storage" below), not localStorage, but the header
